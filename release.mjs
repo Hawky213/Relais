@@ -10,6 +10,12 @@ function exec(cmd, args, env = {}) {
   });
 }
 const git = (...args) => exec("git", args);
+const owner = process.env.RELAIS_OWNER;
+if (owner && !/^[a-zA-Z0-9-]+$/.test(owner))
+  throw Error("Compte GitHub invalide");
+const hint = owner
+  ? " -X main.suggestedRemote=https://github.com/" + owner + "/Relais.git"
+  : "";
 const version = "2.56.1.2";
 const asset = "package/MinGit.zip";
 const checksum =
@@ -57,7 +63,7 @@ exec(
     "portable",
     "-trimpath",
     "-buildvcs=false",
-    "-ldflags=-s -w -H=windowsgui",
+    "-ldflags=-s -w -H=windowsgui" + hint,
     "-o",
     "package/Relais.exe",
     ".",

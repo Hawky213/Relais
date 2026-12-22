@@ -38,7 +38,13 @@ type Request struct {
 	Action, Path, URL, Value, Head string
 	Files                          []Change
 }
+
+// Optional HTTPS hint provided by a personal build. Never used as a remote
+// until the user has explicitly confirmed the address in the connection form.
+var suggestedRemote string
+
 type Response struct {
+	SuggestedRemote            string
 	Device, Folder, Error, Git string
 	Projects                   []State
 }
@@ -219,6 +225,9 @@ func (a *Server) handle(q Request) Response {
 	a.Lock()
 	defer a.Unlock()
 	out := Response{}
+	if github.MatchString(suggestedRemote) {
+		out.SuggestedRemote = suggestedRemote
+	}
 	if e := a.load(); e != nil {
 		return Response{Error: e.Error()}
 	}

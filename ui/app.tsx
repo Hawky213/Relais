@@ -69,6 +69,7 @@ type Data = {
   Git: string;
   Error: string;
   Folder?: string;
+  SuggestedRemote?: string;
 };
 type Payload = { Path?: string; Value?: string; URL?: string };
 const token = location.hash.slice(1) || sessionStorage.relais;
@@ -242,7 +243,11 @@ function App() {
     setVersion(v);
     setError("");
     setFolder("");
-    setUrl("");
+    setUrl(
+      type === "connect" && p?.Name === "Relais"
+        ? data.SuggestedRemote || ""
+        : "",
+    );
     setClone(false);
     setConsent(false);
     setValue(type === "settings" ? data.Device : "");
