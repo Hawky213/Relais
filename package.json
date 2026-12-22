@@ -1,0 +1,24 @@
+{
+  "name": "relais",
+  "version": "0.1.0",
+  "description": "Gestion de projets Git personnels pour Windows",
+  "scripts": {
+    "test": "go test ./...",
+    "build": "tsc && node build.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.95.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2"
+  },
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,67 @@
+RELAIS 0.1 • GUIDE DE DÉMARRAGE
+Version d’essai pour Windows 10 et 11, processeurs Intel et AMD 64 bits.
+
+1. Découvrir Relais
+
+Installe Git pour Windows avec les options par défaut, notamment Git Credential
+Manager et l’accès à Git depuis les autres applications.
+https://git-scm.com/downloads/win
+
+Extrais l’archive, puis ouvre Relais.exe. Le programme est portable et non signé.
+Il ouvre une fenêtre Edge ou le navigateur par défaut, avec une adresse locale
+sur ton PC. Lance une seule instance à la fois. Les données de configuration
+se trouvent dans %APPDATA%\Relais. Le service local s’arrête après quelques
+minutes sans fenêtre active. Relance l’exécutable si nécessaire.
+
+Dans Paramètres, nomme chaque ordinateur, par exemple « Bureau » et « Portable ».
+Ce nom figure dans l’historique des versions que tu crées avec Relais.
+
+Essaie d’abord les exemples. Fais un Push sur Orbit Studio et un Pull sur
+Forma UI. Les dépôts de démonstration restent sur ce PC. Tu peux les retirer
+de la liste depuis leurs détails. Les dossiers restent sur le disque.
+
+2. Envoyer un projet du premier PC
+
+• Utilise d’abord une copie d’un petit projet de confiance. Garde l’original.
+• Crée un dépôt vide sur https://github.com/new en choisissant Private.
+  N’ajoute aucun README, licence ou .gitignore côté GitHub pour le premier envoi.
+• Dans Ajouter un projet > Sur ce PC, sélectionne le dossier du projet.
+  Colle l’adresse HTTPS du dépôt, par exemple https://github.com/compte/projet.git.
+  Si le projet est déjà lié à GitHub par HTTPS, laisse l’adresse vide.
+• Vérifie les fichiers et l’historique, notamment les mots de passe et clés.
+  Les exclusions courantes ne détectent pas tous les secrets. Si nécessaire,
+  adapte le fichier .gitignore avant de continuer.
+• Clique sur Push, vérifie le dépôt et la liste complète des changements,
+  saisis le nom de la version et confirme. Si Git le demande, connecte-toi
+  à GitHub. Ne colle aucun mot de passe ou jeton dans l’adresse.
+• Attends le message de confirmation. Actualise et vérifie l’état « À jour ».
+  Un commit local ou un envoi en attente ne suffit pas pour changer de PC.
+
+3. Reprendre sur le deuxième PC
+
+Installe Git et ouvre Relais. Dans Ajouter un projet > Depuis GitHub,
+colle la même adresse HTTPS et choisis un dossier vide. Identifie-toi avec
+le compte qui a accès au dépôt. Vérifie les fichiers avec le premier PC éteint.
+
+Ensuite, avant chaque session, actualise puis clique sur Pull.
+À la fin du travail, fais un Push et vérifie sa confirmation.
+Si un envoi échoue, la version déjà enregistrée reste locale. Relance Push
+une fois la connexion disponible. En cas de divergence, les deux historiques
+sont conservés. Fais la fusion dans Git ou VS Code, puis actualise.
+
+4. Revenir en arrière
+
+Dans Historique, choisis une ancienne version du projet, puis Restaurer.
+Relais recrée son contenu dans une nouvelle version locale. Les fichiers
+suivis absents de cette ancienne version sont retirés du dossier de travail.
+Les versions suivantes restent dans Git. Vérifie le résultat et fais un Push
+pour le rendre accessible sur l’autre PC.
+
+Important
+
+Cette version n’inclut pas de sauvegarde indépendante. Conserve une autre
+copie de tes projets. Les fichiers ignorés, non enregistrés ou non envoyés
+ne sont pas récupérables depuis le dépôt distant. Le rappel à la fermeture
+dépend du navigateur et ne remplace pas la vérification de l’envoi.
+Relais ne récupère pas des fichiers qui existent uniquement sur un PC
+inaccessible. Le premier envoi doit se faire depuis le PC qui les contient.

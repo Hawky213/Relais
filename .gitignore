@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.exe
+/relais
+.env*
+*.pem
+*.key
