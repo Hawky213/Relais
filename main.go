@@ -8,7 +8,6 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
-	"log"
 	"net"
 	"net/http"
 	"os"
@@ -25,8 +24,9 @@ import (
 var assets embed.FS
 
 type Config struct {
-	Device   string
-	Projects []Project
+	Initialized bool
+	Device      string
+	Projects    []Project
 }
 type Server struct {
 	sync.Mutex
@@ -219,6 +219,9 @@ func (a *Server) handle(q Request) Response {
 	a.Lock()
 	defer a.Unlock()
 	out := Response{}
+	if e := a.load(); e != nil {
+		return Response{Error: e.Error()}
+	}
 	if q.Action == "browse" {
 		folder, e := browse()
 		out.Folder = folder
@@ -246,27 +249,67 @@ func (a *Server) handle(q Request) Response {
 	}
 	return out
 }
+func (a *Server) load() error {
+	b, e := os.ReadFile(filepath.Join(a.home, "projets.json"))
+	if os.IsNotExist(e) {
+		return nil
+	}
+	if e != nil {
+		return e
+	}
+	var cfg Config
+	if e = json.Unmarshal(b, &cfg); e != nil {
+		return e
+	}
+	a.Config = cfg
+	return nil
+}
+func (a *Server) ensureProject(dir string) error {
+	dir = filepath.Clean(dir)
+	for _, p := range a.Projects {
+		if strings.EqualFold(p.Path, dir) {
+			_, e := current(p)
+			return e
+		}
+	}
+	return a.add(Request{Action: "add", Path: dir})
+}
 func main() {
+	if e := startApp(); e != nil {
+		showProblem(e.Error())
+		os.Exit(1)
+	}
+}
+func startApp() error {
 	base, e := os.UserConfigDir()
 	if e != nil {
-		log.Fatal(e)
+		return e
 	}
 	home := filepath.Join(base, "Relais")
 	if e = os.MkdirAll(home, 0700); e != nil {
-		log.Fatal(e)
+		return e
 	}
 	hostname, _ := os.Hostname()
 	a := &Server{home: home, Config: Config{Device: hostname}, checked: map[string]int64{}}
-	if b, e := os.ReadFile(filepath.Join(home, "projets.json")); e == nil {
-		if e = json.Unmarshal(b, &a.Config); e != nil {
-			log.Fatal(e)
+	if e = a.load(); e != nil {
+		return e
+	}
+	if e = prepare(a); e != nil {
+		return e
+	}
+	if len(os.Args) == 3 && os.Args[1] == "--enregistrer" {
+		return a.ensureProject(os.Args[2])
+	}
+	if len(os.Args) == 2 {
+		if fi, err := os.Stat(os.Args[1]); err == nil && fi.IsDir() {
+			if e = a.ensureProject(os.Args[1]); e != nil {
+				return e
+			}
 		}
-	} else if !os.IsNotExist(e) {
-		log.Fatal(e)
 	}
 	ln, e := net.Listen("tcp4", "127.0.0.1:0")
 	if e != nil {
-		log.Fatal(e)
+		return e
 	}
 	host := ln.Addr().String()
 	origin := "http://" + host
@@ -310,7 +353,7 @@ func main() {
 	if os.Getenv("RELAIS_HEADLESS") == "1" {
 		fmt.Println(link)
 	} else if e = openApp(link); e != nil {
-		log.Fatal(e)
+		return e
 	}
 	go func() {
 		for range time.Tick(time.Minute) {
@@ -320,6 +363,6 @@ func main() {
 		}
 	}()
 	server := http.Server{Handler: handler, ReadHeaderTimeout: 5 * time.Second}
-	log.Fatal(server.Serve(ln))
+	return server.Serve(ln)
 }
 func randBytes() []byte { b := make([]byte, 32); rand.Read(b); return b }

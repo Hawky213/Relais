@@ -474,10 +474,9 @@ option {
 .project,
 .labels {
   display: grid;
-  grid-template-columns: minmax(160px, 1.15fr) minmax(119px, 0.84fr) minmax(
-      120px,
-      1fr
-    ) 192px;
+  grid-template-columns:
+    minmax(160px, 1.15fr) minmax(119px, 0.84fr) minmax(120px, 1fr)
+    192px;
   align-items: center;
   padding: 0 22px;
   gap: 12px;
@@ -1062,4 +1061,24 @@ dialog .entry small {
   .group.wrap button {
     font-size: 12px;
   }
+}
+.rule {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.rule summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--blue);
+}
+.rule details {
+  margin-bottom: 16px;
+}
+.rule details p {
+  user-select: all;
+  max-height: 155px;
+  overflow: auto;
+  background: #121318;
+  padding: 12px;
+  border-radius: 8px;
 }

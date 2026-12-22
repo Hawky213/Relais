@@ -1,27 +1,30 @@
-RELAIS 0.1 • GUIDE DE DÉMARRAGE
+RELAIS 0.2 • GUIDE DE DÉMARRAGE
 Version d’essai pour Windows 10 et 11, processeurs Intel et AMD 64 bits.
 
 1. Découvrir Relais
 
-Installe Git pour Windows avec les options par défaut, notamment Git Credential
-Manager et l’accès à Git depuis les autres applications.
-https://git-scm.com/downloads/win
+Lance Relais.exe. Git pour Windows et Git Credential Manager sont inclus.
+Aucune installation supplémentaire n’est nécessaire avec la version autonome.
+Le programme est non signé. Le premier lancement décompresse Git dans
+%LOCALAPPDATA%\Relais et prépare une copie locale des sources de Relais
+dans %LOCALAPPDATA%\Relais\Projets\Relais si ce dossier est libre.
 
-Extrais l’archive, puis ouvre Relais.exe. Le programme est portable et non signé.
-Il ouvre une fenêtre Edge ou le navigateur par défaut, avec une adresse locale
-sur ton PC. Lance une seule instance à la fois. Les données de configuration
-se trouvent dans %APPDATA%\Relais. Le service local s’arrête après quelques
-minutes sans fenêtre active. Relance l’exécutable si nécessaire.
+Il ouvre Edge ou le navigateur par défaut, avec une adresse locale sur ton PC.
+Lance une seule fenêtre à la fois. Les données de configuration sont dans
+%APPDATA%\Relais. Le service local s’arrête après quelques minutes sans
+fenêtre active. Relance l’exécutable si nécessaire.
 
 Dans Paramètres, nomme chaque ordinateur, par exemple « Bureau » et « Portable ».
 Ce nom figure dans l’historique des versions que tu crées avec Relais.
 
-Essaie d’abord les exemples. Fais un Push sur Orbit Studio et un Pull sur
+Dans Aide, choisis « Essayer les exemples ». Fais un Push sur Orbit Studio et un Pull sur
 Forma UI. Les dépôts de démonstration restent sur ce PC. Tu peux les retirer
 de la liste depuis leurs détails. Les dossiers restent sur le disque.
 
 2. Envoyer un projet du premier PC
 
+• Pour Relais lui-même, clique sur « Relier à GitHub » dans la liste.
+  Utilise l’adresse du dépôt privé créé pour le projet.
 • Utilise d’abord une copie d’un petit projet de confiance. Garde l’original.
 • Crée un dépôt vide sur https://github.com/new en choisissant Private.
   N’ajoute aucun README, licence ou .gitignore côté GitHub pour le premier envoi.
@@ -39,7 +42,9 @@ de la liste depuis leurs détails. Les dossiers restent sur le disque.
 
 3. Reprendre sur le deuxième PC
 
-Installe Git et ouvre Relais. Dans Ajouter un projet > Depuis GitHub,
+Lance le même fichier Relais.exe. Pour le projet Relais déjà présent,
+relie-le au même dépôt privé et clique sur Pull. Pour les autres projets,
+utilise la procédure suivante. Dans Ajouter un projet > Depuis GitHub,
 colle la même adresse HTTPS et choisis un dossier vide. Identifie-toi avec
 le compte qui a accès au dépôt. Vérifie les fichiers avec le premier PC éteint.
 
@@ -65,3 +70,14 @@ ne sont pas récupérables depuis le dépôt distant. Le rappel à la fermeture
 dépend du navigateur et ne remplace pas la vérification de l’envoi.
 Relais ne récupère pas des fichiers qui existent uniquement sur un PC
 inaccessible. Le premier envoi doit se faire depuis le PC qui les contient.
+
+
+5. Inscrire un projet sans naviguer dans les menus
+
+Glisse un dossier de projet de confiance sur Relais.exe ou utilise
+Relais.exe --enregistrer "C:\Projets\MonProjet"
+Cette commande ajoute le dossier à la liste et initialise Git si nécessaire.
+Elle ne crée pas de version et ne publie aucun fichier à distance.
+Pour les instructions globales, ouvre les paramètres de Relais et clique
+sur « Copier la règle ». Ajoute le texte dans les instructions personnalisées
+de Codex. Claude Code requiert une connexion Anthropic distincte.

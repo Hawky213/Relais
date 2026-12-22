@@ -15,7 +15,7 @@ Les exemples sont quatre vrais dépôts Git locaux, reliés à des dépôts de t
 
 ## Construction
 
-Prérequis de développement : Git récent, Node.js 22 ou 24 avec npm, Go 1.24 ou ultérieur. L’utilisateur de la version compilée a seulement besoin de Git et d’un navigateur récent.
+Prérequis de développement : Git récent, Node.js 22 ou 24 avec npm, Go 1.24 ou ultérieur. La compilation de développement demande Git sur la machine cible. La version autonome Windows inclut MinGit et nécessite un navigateur récent.
 
 Depuis la racine du projet, exécuter dans PowerShell sur Windows x64
 
@@ -42,7 +42,15 @@ Le test facultatif de l’interface se lance sous Linux avec Python, Playwright 
 CHROMIUM=/usr/bin/chromium python tests/interface.py
 ~~~
 
-## Limites de la version 0.1
+## Distribution autonome Windows x64
+
+Depuis une copie propre de la branche main, lancer `npm ci` puis `node release.mjs`. Le programme crée `package/Relais.exe` avec une archive de la branche main et des tags ainsi que la distribution officielle [MinGit 2.56.1.2](https://github.com/git-for-windows/git/releases/tag/v2.56.1.windows.2). Ce processus vérifie l’empreinte SHA-256 de MinGit avant compilation. Le répertoire package est exclu de Git.
+
+Les licences de Git et de ses composants restent dans la distribution, sous %LOCALAPPDATA%\Relais\MinGit-2.56.1.2. Les [sources de Git pour Windows](https://github.com/git-for-windows/git/tree/v2.56.1.windows.2) sont disponibles auprès du projet. Les réglages Git du système sont inchangés.
+
+La première ouverture inscrit les sources de Relais dans l’application, sans écraser un projet préexistant. L’historique inclus est celui de la compilation. Pour retrouver de nouvelles versions publiées par le premier PC, il faut relier le second au même dépôt privé et récupérer ses changements.
+
+## Limites de la version 0.2
 
 - Utiliser des projets Git ordinaires de confiance, avec une branche commune. La gestion des conflits, des sous-modules, de Git LFS et des branches avancées reste externe.
 - Seules les adresses GitHub HTTPS standard sont proposées pour la synchronisation réelle. La confidentialité du dépôt doit être vérifiée dans GitHub. Relais ne crée pas de dépôt distant et ne contrôle pas sa visibilité.

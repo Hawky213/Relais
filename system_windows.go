@@ -32,3 +32,14 @@ func openFolder(dir string, code bool) error {
 	}
 	return exec.Command("explorer.exe", dir).Start()
 }
+
+func showProblem(message string) {
+	if len(os.Args) > 1 && os.Args[1] == "--enregistrer" {
+		println(message)
+		return
+	}
+	cmd := exec.Command("powershell.exe", "-NoProfile", "-Command", `Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.MessageBox]::Show($env:RELAIS_PROBLEM, 'Relais')`)
+	cmd.Env = append(os.Environ(), "RELAIS_PROBLEM="+message)
+	quiet(cmd)
+	_ = cmd.Run()
+}

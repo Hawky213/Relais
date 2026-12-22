@@ -44,6 +44,7 @@ import {
   Download,
 } from "lucide-react";
 import { RelayArt } from "./art";
+import { Rule } from "./Rule";
 import "./style.css";
 
 type Version = { ID: string; Title: string; Date: string; Device: string };
@@ -806,9 +807,10 @@ function App() {
             <>
               <h3>1. Sur le premier PC</h3>
               <p>
-                Installe Git pour Windows avec Git Credential Manager. Crée un
-                dépôt GitHub privé vide, sans README. Ajoute ton dossier local
-                de confiance et colle l’adresse HTTPS du dépôt.
+                Git est inclus dans la version autonome. Crée un dépôt GitHub
+                privé vide, sans README. Ajoute ton dossier local de confiance
+                et colle l’adresse HTTPS du dépôt. Si le projet figure déjà dans
+                la liste, clique sur « Relier à GitHub ».
               </p>
               <h3>2. Avant de changer de PC</h3>
               <p>
@@ -819,7 +821,9 @@ function App() {
               <h3>3. Sur le deuxième PC</h3>
               <p>
                 Choisis « Ajouter un projet », puis « Depuis GitHub ». Pour les
-                prochaines fois, utilise Pull avant de travailler.
+                prochaines fois, utilise Pull avant de travailler. Si Relais est
+                déjà dans la liste sur les deux PC, relie-le au même dépôt puis
+                utilise Pull.
               </p>
               <h3>En cas d’erreur</h3>
               <p>
@@ -848,7 +852,7 @@ function App() {
                 Ce nom sera visible dans les prochains commits comme nom
                 d’auteur, avec l’adresse relais@localhost.
               </p>
-              <p>Relais 0.1.0 · {data.Git || "Git introuvable"}</p>
+              <p>Relais 0.2.0 · {data.Git || "Git introuvable"}</p>
               <button
                 className="primary"
                 disabled={!!busy || !value.trim()}
@@ -856,6 +860,7 @@ function App() {
               >
                 Enregistrer
               </button>
+              <Rule />
             </>
           )}
           {modal === "demo" && (

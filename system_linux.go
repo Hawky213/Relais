@@ -16,3 +16,5 @@ func openFolder(dir string, code bool) error {
 	}
 	return openApp(dir)
 }
+
+func showProblem(message string) { println(message) }
