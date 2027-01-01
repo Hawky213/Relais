@@ -10,8 +10,6 @@ Client Git en français pour travailler sur deux ordinateurs Windows sans ligne 
 
 Technologies : Go pour l'application et les commandes Git, React et TypeScript pour l'interface.
 
-Réalisé avec l'aide d'outils d'IA.
-
 Lire [le guide de démarrage](DEMARRAGE.txt) avant d’importer des fichiers.
 Les exemples sont quatre vrais dépôts Git locaux, reliés à des dépôts de test sur le même disque.
 
