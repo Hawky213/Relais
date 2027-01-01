@@ -1,6 +1,16 @@
 # Relais
 
-Client Git personnel en français, conçu pour alterner entre deux ordinateurs Windows.
+Client Git en français pour travailler sur deux ordinateurs Windows sans ligne de commande. Il montre quels projets sont à jour, à envoyer ou à récupérer.
+
+![Liste des projets avec leur état](docs/capture.png)
+
+- Envoi et récupération en un clic, sans envoi forcé
+- Historique des versions et retour à une version précédente
+- Application Windows en un seul fichier, avec Git inclus
+
+Technologies : Go pour l'application et les commandes Git, React et TypeScript pour l'interface.
+
+Réalisé avec l'aide d'outils d'IA.
 
 Lire [le guide de démarrage](DEMARRAGE.txt) avant d’importer des fichiers.
 Les exemples sont quatre vrais dépôts Git locaux, reliés à des dépôts de test sur le même disque.
